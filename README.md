@@ -115,6 +115,41 @@ for span in result.value:
     print(f"[{span.start}:{span.end}] {span.text}")
 ```
 
+## File uploads
+
+Instead of base64-encoding files, pass file paths or file objects directly. The SDK automatically uses multipart upload:
+
+```python
+# Pass a file path
+result = client.decisions.boolean(
+    question="Does this show damage?",
+    images=["photo.jpg"],
+)
+
+# Or a file object
+with open("report.pdf", "rb") as f:
+    result = client.decisions.choice(
+        question="Which department?",
+        choices=["legal", "finance", "hr"],
+        documents=[f],
+    )
+
+# Mix files with URL references
+result = client.grounding.image(
+    question="the crack",
+    images=["local_photo.jpg", {"url": "https://example.com/remote.jpg"}],
+)
+
+# Video file
+result = client.grounding.video(
+    video="clip.mp4",
+    query="the forklift",
+    kind="object",
+)
+```
+
+JSON with `url` or `b64` still works as before.
+
 ## Visual grounding
 
 ### Image -- locate objects in images
@@ -273,3 +308,7 @@ with Bivia() as client:
 | `base_url` | -- | `https://api.articul8.ai/bivia` |
 | `timeout` | -- | `60.0` seconds |
 | `max_retries` | -- | `2` |
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

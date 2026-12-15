@@ -116,6 +116,19 @@ class NotFoundError(APIStatusError):
         super().__init__(message, status_code=404, body=body, response=response)
 
 
+class PayloadTooLargeError(APIStatusError):
+    """413 Payload Too Large."""
+
+    def __init__(
+        self,
+        message: str = "Payload too large.",
+        *,
+        body: Any = None,
+        response: Any = None,
+    ) -> None:
+        super().__init__(message, status_code=413, body=body, response=response)
+
+
 class UnprocessableEntityError(APIStatusError):
     """422 Unprocessable Entity."""
 

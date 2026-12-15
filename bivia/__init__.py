@@ -1,6 +1,7 @@
 """Bivia Python SDK -- calibrated decisions with confidence."""
 
 from ._client import AsyncBivia, Bivia
+from ._files import FileInput
 from ._errors import (
     APIConnectionError,
     APIError,
@@ -10,11 +11,13 @@ from ._errors import (
     BadRequestError,
     InternalServerError,
     NotFoundError,
+    PayloadTooLargeError,
     PermissionDeniedError,
     RateLimitError,
     UnprocessableEntityError,
 )
 from .types import (
+    AudioAttributeDecision,
     BatchBoxAnswer,
     BatchBooleanAnswer,
     BatchChoiceAnswer,
@@ -26,7 +29,9 @@ from .types import (
     Capabilities,
     CategoricalDecision,
     ChoiceDecision,
+    DataDecisionResult,
     DecideDecision,
+    DecisionResult,
     DocumentNote,
     Evidence,
     EvidenceSpan,
@@ -34,22 +39,33 @@ from .types import (
     ExtractValue,
     GroundDecision,
     GroundRegion,
+    Health,
+    InsightItem,
+    InsightsDecision,
+    LocalizationDecision,
+    LocalizationEvent,
+    LocalizationPoint,
+    LocalizationSpan,
     ModelInfo,
     ModelList,
+    QuestionBatchResponse,
+    Readiness,
     ScoreDecision,
     SetDecision,
+    SignalRef,
     SpanDecision,
     Verification,
     VideoGroundDecision,
     VideoGroundHit,
 )
 
-__version__ = "1.0.0"
+from ._version import VERSION as __version__
 
 __all__ = [
     # Clients
     "Bivia",
     "AsyncBivia",
+    "FileInput",
     # Errors
     "APIError",
     "APIStatusError",
@@ -59,14 +75,18 @@ __all__ = [
     "AuthenticationError",
     "PermissionDeniedError",
     "NotFoundError",
+    "PayloadTooLargeError",
     "UnprocessableEntityError",
     "RateLimitError",
     "InternalServerError",
     # Response types
+    "AudioAttributeDecision",
     "CategoricalDecision",
     "BooleanDecision",
     "ChoiceDecision",
     "DecideDecision",
+    "DecisionResult",
+    "DataDecisionResult",
     "ScoreDecision",
     "SetDecision",
     "SpanDecision",
@@ -76,6 +96,14 @@ __all__ = [
     "GroundRegion",
     "VideoGroundDecision",
     "VideoGroundHit",
+    "InsightsDecision",
+    "InsightItem",
+    "LocalizationDecision",
+    "LocalizationEvent",
+    "LocalizationPoint",
+    "LocalizationSpan",
+    "SignalRef",
+    "QuestionBatchResponse",
     "BatchResponse",
     "BatchChoiceAnswer",
     "BatchBooleanAnswer",
@@ -86,6 +114,8 @@ __all__ = [
     "ModelList",
     "ModelInfo",
     "Capabilities",
+    "Health",
+    "Readiness",
     # Supporting types
     "Evidence",
     "EvidenceSpan",

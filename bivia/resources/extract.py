@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence, Union
 
+from .._files import FileInput
 from ..types import ExtractDecision
 
 if TYPE_CHECKING:
@@ -21,7 +22,7 @@ class ExtractResource:
         *,
         question: str,
         state: str = "",
-        documents: Optional[List[Dict[str, Any]]] = None,
+        documents: Optional[List[Union[Dict[str, Any], FileInput]]] = None,
     ) -> ExtractDecision:
         """Extract a single field value from the document.
 
@@ -42,7 +43,7 @@ class ExtractResource:
         *,
         fields: Sequence[str],
         state: str = "",
-        documents: Optional[List[Dict[str, Any]]] = None,
+        documents: Optional[List[Union[Dict[str, Any], FileInput]]] = None,
     ) -> ExtractDecision:
         """Extract multiple field values from the document at once.
 
